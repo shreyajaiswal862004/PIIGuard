@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv/
+venv/
+backend/venv/
+backend/tmp_workspace/
+backend/models/paddlex/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+logs/
+data/images/
+piiguard-app-OLD/

@@ -1,0 +1,11 @@
+{
+  "name": "piiguard",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix piiguard-ui run dev",
+    "build": "npm --prefix piiguard-ui run build",
+    "preview": "npm --prefix piiguard-ui run preview",
+    "test": "npm --prefix piiguard-ui test -- --run",
+    "lint": "npm --prefix piiguard-ui run lint"
+  }
+}

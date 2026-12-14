@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIIGuard Privacy Shield</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 390px;
+      margin: 0;
+      padding: 16px;
+      background: #070A10;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #14b8a6, #22d3ee);
+      color: #042f2e; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { margin: 0; font-size: 15px; }
+    .badge {
+      font-size: 10px; font-family: ui-monospace, monospace;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #2dd4bf;
+    }
+    .badge.offline {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 11px; font-weight: 700; color: #94a3b8;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin: 0 0 8px;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; padding: 4px 0; cursor: pointer;
+    }
+    .toggle-row input { accent-color: #14b8a6; cursor: pointer; }
+    .rules-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px;
+    }
+    textarea {
+      width: 100%; min-height: 80px; resize: vertical;
+      background: #05070b; border: 1px solid #1e293b; border-radius: 8px;
+      color: #e2e8f0; padding: 8px; font-size: 12px;
+      font-family: ui-monospace, monospace; outline: none;
+    }
+    textarea:focus { border-color: #14b8a6; }
+    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: #14b8a6; color: #042f2e; }
+    .btn-primary:hover { background: #2dd4bf; }
+    .btn-secondary { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    .btn-secondary:hover { background: #334155; }
+    .status {
+      margin-top: 8px; font-size: 11px; color: #94a3b8; line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>PIIGuard</h1>
+      </div>
+    </div>
+    <span id="backendBadge" class="badge">CHECKING CV API…</span>
+  </div>
+
+  <div class="card">
+    <p class="section-title">ChatGPT Protection</p>
+    <label class="toggle-row">
+      <span>Warn before sending PII text</span>
+      <input type="checkbox" id="guardOnSend" checked />
+    </label>
+    <label class="toggle-row">
+      <span>Intercept &amp; redact uploaded images</span>
+      <input type="checkbox" id="guardImages" checked />
+    </label>
+    <label class="toggle-row">
+      <span>Auto-open review on text paste</span>
+      <input type="checkbox" id="autoOpenOnPaste" checked />
+    </label>
+    <div class="btn-row">
+      <button id="scanChatGptBtn" class="btn-primary" type="button">Review Text</button>
+      <button id="shieldImageBtn" class="btn-primary" type="button">Shield Image</button>
+      <button id="openImageUiBtn" class="btn-secondary" type="button">Full Studio ↗</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">Detection Rules</p>
+    <div class="rules-grid">
+      <label class="toggle-row"><span>API Keys</span><input type="checkbox" data-rule="apiKeys" checked /></label>
+      <label class="toggle-row"><span>Cards (Luhn)</span><input type="checkbox" data-rule="creditCards" checked /></label>
+      <label class="toggle-row"><span>Emails</span><input type="checkbox" data-rule="emails" checked /></label>
+      <label class="toggle-row"><span>Phones</span><input type="checkbox" data-rule="phones" checked /></label>
+      <label class="toggle-row"><span>Aadhaar-like</span><input type="checkbox" data-rule="aadhaar" checked /></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">Quick Local Redact Sandbox</p>
+    <textarea id="sandboxInput" placeholder="Paste text here to redact locally before copying into ChatGPT..."></textarea>
+    <div class="btn-row">
+      <button id="redactBtn" class="btn-primary" type="button">Redact Text</button>
+      <button id="copyBtn" class="btn-secondary" type="button">Copy Result</button>
+    </div>
+    <div id="status" class="status">Ready. All detection runs locally on your machine.</div>
+  </div>
+
+  <script src="detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
